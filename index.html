@@ -9,120 +9,166 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Dashboard de Vendas</h1>
-            <p>Acompanhe o desempenho de vendas da sua empresa</p>
+            <div>
+                <h1>Dashboard de Vendas</h1>
+                <p>Acompanhe o desempenho das suas vendas</p>
+            </div>
+            <button class="btn-primary" onclick="openModal()">+ Nova Venda</button>
         </div>
 
-        <div class="dashboard-grid">
-            <!-- Card 1: Vendas por Período -->
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon blue">R$</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Receita Total</span>
+                    <span class="kpi-value" id="kpi-total">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon green">#</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Total de Vendas</span>
+                    <span class="kpi-value" id="kpi-count">0</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon orange">~</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Ticket Médio</span>
+                    <span class="kpi-value" id="kpi-avg">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon purple">*</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Melhor Mês</span>
+                    <span class="kpi-value" id="kpi-best">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+            <!-- Bar Chart -->
             <div class="card">
-                <h2>Vendas por Período</h2>
-                <div class="input-section">
-                    <div class="input-group">
-                        <label for="month-sales">Mês</label>
-                        <input type="text" id="month-sales" placeholder="Ex: Janeiro">
-                    </div>
-                    <div class="input-group">
-                        <label for="amount-sales">Valor (R$)</label>
-                        <input type="number" id="amount-sales" placeholder="0,00">
-                    </div>
-                    <button class="btn-add">Adicionar</button>
+                <div class="card-header">
+                    <h2>Vendas por Mês</h2>
+                    <select id="chart-year" onchange="renderCharts()">
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2026">2026</option>
+                    </select>
                 </div>
-                <div class="chart-container">
-                    <div class="chart-bar" style="height: 40%; background-color: #3b82f6;"></div>
-                    <div class="chart-bar" style="height: 60%; background-color: #3b82f6;"></div>
-                    <div class="chart-bar" style="height: 80%; background-color: #3b82f6;"></div>
-                    <div class="chart-bar" style="height: 100%; background-color: #3b82f6;"></div>
-                    <div class="chart-bar" style="height: 70%; background-color: #3b82f6;"></div>
-                    <div class="chart-bar" style="height: 90%; background-color: #3b82f6;"></div>
-                </div>
-                <div class="chart-labels">
-                    <span>Jan</span>
-                    <span>Fev</span>
-                    <span>Mar</span>
-                    <span>Abr</span>
-                    <span>Mai</span>
-                    <span>Jun</span>
+                <div class="bar-chart-wrapper">
+                    <div class="y-axis" id="y-axis"></div>
+                    <div class="bar-chart-area">
+                        <div class="chart-container" id="bar-chart"></div>
+                        <div class="chart-labels" id="bar-labels"></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Card 2: Clientes por Período -->
+            <!-- Category Pie -->
             <div class="card">
-                <h2>Clientes por Período</h2>
-                <div class="input-section">
-                    <div class="input-group">
-                        <label for="month-clients">Mês</label>
-                        <input type="text" id="month-clients" placeholder="Ex: Janeiro">
-                    </div>
-                    <div class="input-group">
-                        <label for="amount-clients">Quantidade</label>
-                        <input type="number" id="amount-clients" placeholder="0">
-                    </div>
-                    <button class="btn-add">Adicionar</button>
-                </div>
-                <div class="chart-container">
-                    <div class="chart-bar" style="height: 50%; background-color: #10b981;"></div>
-                    <div class="chart-bar" style="height: 75%; background-color: #10b981;"></div>
-                    <div class="chart-bar" style="height: 85%; background-color: #10b981;"></div>
-                    <div class="chart-bar" style="height: 95%; background-color: #10b981;"></div>
-                    <div class="chart-bar" style="height: 60%; background-color: #10b981;"></div>
-                    <div class="chart-bar" style="height: 80%; background-color: #10b981;"></div>
-                </div>
-                <div class="chart-labels">
-                    <span>Jan</span>
-                    <span>Fev</span>
-                    <span>Mar</span>
-                    <span>Abr</span>
-                    <span>Mai</span>
-                    <span>Jun</span>
-                </div>
-            </div>
-
-            <!-- Card 3: Distribuição por Categoria -->
-            <div class="card full-width">
                 <h2>Distribuição por Categoria</h2>
-                <div class="input-section">
-                    <div class="input-group">
-                        <label for="category-name">Categoria</label>
-                        <input type="text" id="category-name" placeholder="Ex: Serviços">
-                    </div>
-                    <div class="input-group">
-                        <label for="category-percentage">Percentual (%)</label>
-                        <input type="number" id="category-percentage" placeholder="0">
-                    </div>
-                    <button class="btn-add">Adicionar</button>
-                </div>
                 <div class="pie-chart-container">
-                    <div class="pie-chart"></div>
+                    <div class="pie-chart" id="pie-chart"></div>
                 </div>
-                <div class="legend">
-                    <div class="legend-item">
-                        <div class="legend-color" style="background-color: #3b82f6;"></div>
-                        <span>Serviços</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color" style="background-color: #10b981;"></div>
-                        <span>Produtos</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color" style="background-color: #f59e0b;"></div>
-                        <span>Consultorias</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color" style="background-color: #ef4444;"></div>
-                        <span>Treinamentos</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color" style="background-color: #8b5cf6;"></div>
-                        <span>Outros</span>
-                    </div>
+                <div class="legend" id="legend"></div>
+            </div>
+        </div>
+
+        <!-- Sales Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Histórico de Vendas</h2>
+                <div class="table-filters">
+                    <input type="text" id="search" placeholder="Buscar cliente ou produto..." oninput="renderTable()">
+                    <select id="filter-category" onchange="renderTable()">
+                        <option value="">Todas as categorias</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Cliente</th>
+                            <th>Produto/Serviço</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-table-body"></tbody>
+                </table>
+                <div class="empty-state" id="empty-state">
+                    <p>Nenhuma venda registrada ainda.</p>
+                    <button class="btn-primary" onclick="openModal()">Adicionar primeira venda</button>
                 </div>
             </div>
         </div>
 
         <div class="footer">
-            <p>&copy; 2024 Dashboard de Vendas. Todos os direitos reservados.</p>
+            <p>&copy; 2025 Dashboard de Vendas</p>
         </div>
     </div>
+
+    <!-- Modal Nova Venda -->
+    <div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Nova Venda</h3>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="sale-form" onsubmit="saveSale(event)">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="f-date">Data *</label>
+                        <input type="date" id="f-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="f-value">Valor (R$) *</label>
+                        <input type="number" id="f-value" min="0.01" step="0.01" placeholder="0,00" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="f-client">Cliente *</label>
+                        <input type="text" id="f-client" placeholder="Nome do cliente" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="f-product">Produto / Serviço</label>
+                        <input type="text" id="f-product" placeholder="Descrição">
+                    </div>
+                    <div class="input-group">
+                        <label for="f-category">Categoria</label>
+                        <select id="f-category">
+                            <option value="Serviços">Serviços</option>
+                            <option value="Produtos">Produtos</option>
+                            <option value="Consultorias">Consultorias</option>
+                            <option value="Treinamentos">Treinamentos</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="f-status">Status</label>
+                        <select id="f-status">
+                            <option value="Pago">Pago</option>
+                            <option value="Pendente">Pendente</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
